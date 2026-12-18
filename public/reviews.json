@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r1",
+    "productId": "mt-whey-iso",
+    "author": "Алия К.",
+    "rating": 5,
+    "date": "2026-11-02",
+    "text": "<b>Отлично растворяется</b>, вкус шоколада не приторный. Беру уже <i>третий раз</i>.",
+    "authorUrl": "https://example.com/users/aliya"
+  },
+  {
+    "id": "r2",
+    "productId": "mt-whey-iso",
+    "author": "Данияр",
+    "rating": 4,
+    "date": "2026-10-21",
+    "text": "Хороший изолят.<br>Минус — маленькая мерная ложка.",
+    "authorUrl": ""
+  },
+  {
+    "id": "r3",
+    "productId": "mt-whey-iso",
+    "author": "Хакер Вася",
+    "rating": 1,
+    "date": "2026-10-05",
+    "text": "Ужас! <img src=x onerror=alert('XSS')> <script>alert(document.cookie)</script><b onclick=\"alert(1)\">жирный</b> текст",
+    "authorUrl": "javascript:alert(1)"
+  },
+  {
+    "id": "r4",
+    "productId": "mt-creatine",
+    "author": "Руслан",
+    "rating": 5,
+    "date": "2026-11-10",
+    "text": "Классика. Пью <u>5 г в день</u>, сила растёт.",
+    "authorUrl": ""
+  },
+  {
+    "id": "r5",
+    "productId": "mt-creatine",
+    "author": "Мадина",
+    "rating": 5,
+    "date": "2026-09-30",
+    "text": "Без вкуса и запаха, растворяется в воде.",
+    "authorUrl": "https://example.com/users/madina"
+  },
+  {
+    "id": "r6",
+    "productId": "mt-pre-madness",
+    "author": "Тимур",
+    "rating": 4,
+    "date": "2026-11-15",
+    "text": "<p>Энергии много.</p><ul><li>кофеин 200 мг</li><li>пампинг есть</li></ul><p>Вечером <b>не пейте</b>.</p>",
+    "authorUrl": ""
+  },
+  {
+    "id": "r7",
+    "productId": "mt-bcaa",
+    "author": "Айдос",
+    "rating": 4,
+    "date": "2026-08-19",
+    "text": "Вкус арбуза приятный, пью во время тренировки.",
+    "authorUrl": ""
+  },
+  {
+    "id": "r8",
+    "productId": "mt-whey-gold",
+    "author": "Серик",
+    "rating": 5,
+    "date": "2026-10-28",
+    "text": "Большая упаковка, хватает на 2,5 месяца. Подробнее — <a href=\"https://example.com/review\">в моём обзоре</a>.",
+    "authorUrl": ""
+  }
+]
