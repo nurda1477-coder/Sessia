@@ -1,0 +1,267 @@
+:root {
+  --bg: #07080a; --panel: #101216; --panel-2: #161a20; --line: #252932; --text: #f3f4f6; --muted: #9aa1ad;
+  --accent: #c8ff00; --hot: #ff3b1f;
+  font-family: 'Barlow', system-ui, sans-serif; color: var(--text); background: var(--bg); text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-frame { overflow-x: clip; position: relative; min-height: 100vh; display: flex; flex-direction: column; isolation: isolate; }
+.site-frame > :not(.gym-bg) { position: relative; z-index: 1; }
+.page-shell { width: min(1220px, calc(100% - 48px)); margin: 0 auto; }
+h1, h2, .brand, .button, .tile-number { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: .02em; }
+h1 { font-size: clamp(52px, 8vw, 104px); line-height: .92; margin: 14px 0 18px; text-transform: uppercase; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .22em; font: 600 13px 'Barlow Condensed', sans-serif; margin: 0; }
+.section-title { font-size: clamp(34px, 4.4vw, 54px); margin: 0 0 24px; text-transform: uppercase; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.text-link { color: var(--accent); font: 600 15px 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.text-link:hover { text-decoration: underline; }
+
+/* ---------- Анимированный фон зала ---------- */
+.gym-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(1200px 700px at 50% -10%, #14181f 0%, var(--bg) 70%); }
+.gym-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .32; will-change: transform; }
+.glow-a { background: radial-gradient(circle, #c8ff00 0%, transparent 65%); left: -20vmax; top: -22vmax; animation: drift-a 26s ease-in-out infinite alternate; opacity: .16; }
+.glow-b { background: radial-gradient(circle, #ff3b1f 0%, transparent 65%); right: -24vmax; top: 18vh; animation: drift-b 30s ease-in-out infinite alternate; opacity: .18; }
+.glow-c { background: radial-gradient(circle, #1d4ed8 0%, transparent 65%); left: 20vw; bottom: -34vmax; animation: drift-a 34s ease-in-out infinite alternate-reverse; opacity: .14; }
+@keyframes drift-a { to { transform: translate(14vmax, 10vmax) scale(1.2); } }
+@keyframes drift-b { to { transform: translate(-16vmax, -8vmax) scale(.9); } }
+.gym-grid { position: absolute; inset: -60px; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 60px 60px; transform: perspective(700px) rotateX(58deg) translateY(25%); transform-origin: 50% 100%; animation: grid-run 6s linear infinite; mask-image: linear-gradient(to top, #000 10%, transparent 75%); }
+@keyframes grid-run { to { background-position: 0 60px, 60px 0; } }
+.bg-athletes { position: absolute; left: 0; bottom: 0; width: 100%; height: 62vh; opacity: .09; }
+.ember { position: absolute; bottom: -12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px 2px rgba(200,255,0,.7); opacity: 0; animation: ember-up linear infinite; }
+.ember:nth-child(3n) { background: var(--hot); box-shadow: 0 0 12px 2px rgba(255,59,31,.7); }
+@keyframes ember-up { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(var(--drift), -105vh); opacity: 0; } }
+.gym-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65) 100%); }
+
+/* ---------- Силуэты ---------- */
+.athletes { display: block; overflow: visible; }
+.athletes .limb { fill: none; stroke: #1a1e26; stroke-linecap: round; stroke-linejoin: round; }
+.athletes .limb-fill { fill: #1a1e26; }
+.athletes .iron rect, .athletes .shaker rect { fill: #2a2f39; }
+.athletes .shaker rect:first-child { fill: var(--accent); }
+.athletes .shaker .cap { fill: #2a2f39; }
+.hero-athletes { filter: drop-shadow(0 0 1.5px var(--accent)) drop-shadow(0 0 14px rgba(200,255,0,.35)); }
+.hero-athletes .limb { stroke: #151922; } .hero-athletes .limb-fill { fill: #151922; }
+.hero-athletes .iron rect { fill: #232834; }
+
+/* ---------- Шапка ---------- */
+.site-header { height: 84px; display: flex; align-items: center; gap: 44px; border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 30px; letter-spacing: .08em; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; background: var(--accent); color: #000; border-radius: 10px; font-size: 26px; transform: skewX(-8deg); }
+.main-nav { display: flex; gap: 28px; font: 600 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.main-nav a:hover { color: var(--accent); }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 18px; font: 600 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.language-select select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; }
+.cart-link, .wishlist-nav { display: inline-flex; align-items: center; gap: 8px; }
+.cart-link span, .wishlist-nav span { background: var(--accent); color: #000; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.wishlist-nav span { background: var(--panel-2); color: var(--text); }
+
+/* ---------- Кнопки ---------- */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 10px; padding: 14px 26px; font-size: 22px; letter-spacing: .08em; transition: transform .18s, box-shadow .18s, background .18s; text-transform: uppercase; }
+.button:hover { transform: translateY(-2px) skewX(-4deg); }
+.button-primary { background: var(--accent); color: #000; box-shadow: 0 8px 28px rgba(200,255,0,.25); }
+.button-primary:hover { box-shadow: 0 12px 36px rgba(200,255,0,.45); }
+.button-light { background: transparent; border: 1.5px solid #3b414c; color: var(--text); }
+.button-light:hover { border-color: var(--accent); color: var(--accent); }
+.button:disabled { opacity: .5; cursor: wait; }
+
+/* ---------- Главная ---------- */
+.home-hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: center; padding: 40px 0 150px; }
+.hero-copy-block { position: relative; z-index: 3; max-width: 640px; }
+.home-hero h1 .outline { color: transparent; -webkit-text-stroke: 2px #fff; }
+.home-hero h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 40px rgba(200,255,0,.35); }
+.hero-copy { max-width: 520px; color: #c4c9d2; font-size: 19px; line-height: 1.6; margin: 0 0 30px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stage { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 1; opacity: .95; }
+.hero-athletes { width: 100%; height: 100%; }
+.hero-tubs { position: absolute; right: 0; top: 4%; width: 46%; height: 70%; z-index: 2; }
+.hero-tub { position: absolute; filter: drop-shadow(0 24px 30px rgba(0,0,0,.6)); animation: floaty 6s ease-in-out infinite; }
+.hero-tub .tub-art { width: 100%; height: auto; }
+.tub-a { width: 38%; left: 22%; top: 8%; animation-delay: -1s; transform: rotate(-6deg); }
+.tub-b { width: 32%; right: 2%; top: 26%; animation-delay: -3s; transform: rotate(7deg); }
+.tub-c { width: 30%; left: 0; top: 40%; animation-delay: -4.5s; transform: rotate(-12deg); }
+@keyframes floaty { 50% { translate: 0 -16px; } }
+.ticker { overflow: hidden; background: var(--accent); color: #000; border-block: 2px solid #000; transform: rotate(-1.2deg); margin: 0 -2vw; }
+.ticker-track { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+.ticker span { font: 400 30px 'Bebas Neue', sans-serif; letter-spacing: .08em; padding: 8px 18px; white-space: nowrap; }
+.ticker i { font-style: normal; margin-left: 36px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px; }
+.perk { display: flex; gap: 14px; align-items: center; background: rgba(16,18,22,.8); border: 1px solid var(--line); border-radius: 14px; padding: 18px; backdrop-filter: blur(6px); }
+.perk b { font: 400 32px 'Bebas Neue', sans-serif; color: var(--accent); }
+.perk span { font: 600 16px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.home-section { margin-top: 84px; }
+.category-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.category-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 20px; background: linear-gradient(135deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; transition: transform .2s, border-color .2s; }
+.category-tile:hover { transform: translateY(-5px); border-color: var(--accent); }
+.category-tile::after { content: ''; position: absolute; right: -30px; bottom: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(200,255,0,.25), transparent 70%); }
+.tile-number { color: var(--accent); font-size: 22px; }
+.category-tile strong { font: 400 34px 'Bebas Neue', sans-serif; text-transform: uppercase; letter-spacing: .03em; margin-top: auto; }
+.category-tile small { color: var(--muted); font: 500 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.tile-arrow { position: absolute; right: 18px; top: 16px; font-size: 22px; color: var(--accent); }
+
+/* ---------- Товары ---------- */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.product-card { display: flex; flex-direction: column; background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .22s, border-color .22s, box-shadow .22s; backdrop-filter: blur(6px); }
+.product-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(200,255,0,.2); }
+.product-art { position: relative; height: 270px; background: radial-gradient(circle at 50% 40%, #232832, #12151a 75%); display: grid; place-items: center; }
+.product-art-link { display: grid; place-items: center; width: 100%; height: 100%; padding: 18px; }
+.product-art .tub-art, .product-art .product-photo { max-height: 100%; max-width: 100%; transition: transform .35s; }
+.product-photo { width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+.product-card:hover .tub-art, .product-card:hover .product-photo { transform: scale(1.06) rotate(-1.5deg); }
+.product-badge { position: absolute; left: 12px; top: 12px; z-index: 2; background: var(--accent); color: #000; font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: .1em; padding: 4px 10px; border-radius: 6px; }
+.badge-sale { background: var(--hot); color: #fff; } .badge-live { background: #1d4ed8; color: #fff; }
+.wishlist-toggle { position: absolute; right: 12px; top: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(7,8,10,.7); font-size: 18px; }
+.wishlist-toggle.is-saved, .wishlist-toggle:hover { color: var(--hot); border-color: var(--hot); }
+.product-card-link { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 20px; flex: 1; }
+.product-category { color: var(--muted); font: 600 13px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.product-card h2 { font: 700 21px/1.15 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 0; min-height: 48px; }
+.product-pack { margin: 0; color: var(--muted); font-size: 14px; }
+.product-card-meta { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.price-block { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price-block strong { font: 400 28px 'Bebas Neue', sans-serif; letter-spacing: .03em; color: var(--accent); }
+.price-block s, .detail-price s { color: var(--muted); font-size: 14px; }
+.product-rating { color: #ffc400; font-weight: 600; } .product-rating small { color: var(--muted); }
+
+/* ---------- Каталог ---------- */
+.catalog-page, .shopping-page, .product-page, .product-state { padding-top: 44px; padding-bottom: 80px; }
+.catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.catalog-heading h1 { margin-bottom: 8px; }
+.catalog-intro { color: var(--muted); max-width: 560px; margin: 0; }
+.catalog-count strong { font: 400 56px 'Bebas Neue', sans-serif; color: var(--accent); margin-right: 8px; } .catalog-count span { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.catalog-toolbar { display: flex; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+.search-field { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; }
+.search-field input { flex: 1; background: none; border: 0; outline: 0; padding: 14px 0; }
+.search-field button { background: none; border: 0; font-size: 22px; color: var(--muted); }
+.search-field:focus-within { border-color: var(--accent); }
+.sort-field { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.sort-field select, .price-inputs input { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; }
+.catalog-filters { position: sticky; top: 16px; background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 16px; padding: 18px; backdrop-filter: blur(6px); }
+.filter-title { display: flex; justify-content: space-between; align-items: center; } .filter-title h2 { font-size: 28px; margin: 0; }
+.filter-title button { background: none; border: 0; color: var(--accent); }
+.filter-group { border: 0; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.filter-group legend { color: var(--muted); font: 600 13px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 8px; }
+.category-option { display: flex; justify-content: space-between; text-align: left; background: none; border: 0; border-radius: 8px; padding: 9px 10px; color: #c4c9d2; }
+.category-option:hover { background: var(--panel-2); } .category-option.is-active { background: var(--accent); color: #000; font-weight: 700; }
+.price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .price-inputs label span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; } .price-inputs input { width: 100%; }
+.catalog-state { display: flex; align-items: center; gap: 12px; background: rgba(16,18,22,.85); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; color: var(--muted); }
+.catalog-warning { border-color: #6b4a00; color: #ffc400; }
+.empty-state { flex-direction: column; padding: 60px 20px; color: var(--text); }
+.loading-spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Страница товара ---------- */
+.breadcrumbs { display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 14px; margin-bottom: 22px; } .breadcrumbs a:hover { color: var(--accent); }
+.product-detail { display: grid; grid-template-columns: minmax(280px, 520px) 1fr; gap: 48px; align-items: start; }
+.product-detail-art { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 34px; background: radial-gradient(circle at 50% 35%, #2a303b, #11141a 75%); border: 1px solid var(--line); border-radius: 22px; }
+.product-detail-art .tub-art, .product-detail-art .product-photo { max-width: 100%; max-height: 100%; animation: floaty 7s ease-in-out infinite; }
+.product-detail-copy h1 { font-size: clamp(40px, 5vw, 66px); margin: 8px 0 12px; }
+.detail-rating { color: #ffc400; font-weight: 600; margin: 0 0 14px; } .detail-rating span { color: var(--muted); font-weight: 400; }
+.detail-description { color: #c4c9d2; line-height: 1.65; font-size: 17px; }
+.detail-price { display: flex; align-items: baseline; gap: 14px; margin: 18px 0 6px; } .detail-price strong { font: 400 52px 'Bebas Neue', sans-serif; color: var(--accent); }
+.stock-status { display: flex; align-items: center; gap: 8px; color: #7ee787; margin: 0 0 20px; } .stock-status span { width: 9px; height: 9px; background: #7ee787; border-radius: 50%; box-shadow: 0 0 10px #7ee787; }
+.detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.detail-wishlist { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; } .detail-wishlist.is-saved { color: var(--hot); border-color: var(--hot); }
+.added-confirmation { margin: 14px 0 0; }
+.specification-list { margin-top: 26px; border-top: 1px solid var(--line); }
+.specification-row { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); } .specification-row span { color: var(--muted); } .specification-row strong { text-align: right; font-weight: 600; }
+.product-extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 48px; }
+.nutrition, .info-block { background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.nutrition h2, .info-block h2 { font-size: 30px; margin: 0 0 4px; } .nutrition small { color: var(--muted); display: block; margin-bottom: 10px; }
+.nutrition-row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); } .nutrition-row strong { color: var(--accent); }
+.info-block { grid-column: span 2; } .info-block p { color: #c4c9d2; line-height: 1.6; margin: 0 0 18px; } .info-block .disclaimer { color: var(--muted); font-size: 13px; margin: 0; }
+.related { margin-top: 64px; }
+
+/* ---------- Корзина / оформление ---------- */
+.shopping-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; } .shopping-heading h1 { margin: 0; font-size: clamp(44px, 6vw, 76px); }
+.wishlist-count { font: 400 36px 'Bebas Neue', sans-serif; color: var(--accent); }
+.shopping-layout, .checkout-layout { display: grid; grid-template-columns: 1fr 360px; gap: 26px; align-items: start; }
+.bag-items { display: flex; flex-direction: column; gap: 12px; }
+.bag-item { display: grid; grid-template-columns: 96px 1fr auto auto; gap: 18px; align-items: center; background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.bag-item-image { height: 96px; display: grid; place-items: center; background: #12151a; border-radius: 12px; padding: 6px; } .bag-item-image .tub-art, .bag-item-image .product-photo { max-height: 100%; }
+.bag-item-info { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } .bag-item h2 { font: 700 19px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0; }
+.bag-unit-price { color: var(--muted); } .remove-item { background: none; border: 0; padding: 0; color: var(--hot); font-size: 14px; }
+.quantity-control { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; } .quantity-control button { width: 38px; height: 40px; background: var(--panel-2); border: 0; font-size: 20px; } .quantity-control button:hover { background: var(--accent); color: #000; } .quantity-control span { min-width: 38px; text-align: center; font-weight: 700; }
+.bag-line-total { font: 400 26px 'Bebas Neue', sans-serif; min-width: 110px; text-align: right; color: var(--accent); }
+.order-summary { position: sticky; top: 16px; background: rgba(16,18,22,.92); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; } .order-summary h2 { font-size: 32px; margin: 0 0 6px; }
+.order-summary > div { display: flex; justify-content: space-between; gap: 12px; } .shipping-note { color: #ffc400; font-size: 14px; margin: 0; }
+.summary-total { border-top: 1px solid var(--line); padding-top: 14px; font-size: 20px; } .summary-total strong { font: 400 36px 'Bebas Neue', sans-serif; color: var(--accent); }
+.checkout-button { margin-top: 10px; }
+.shopping-empty, .product-state { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 70px 20px; } .shopping-empty h2 { font-size: 44px; margin: 0; } .shopping-empty p { color: var(--muted); margin: 0 0 10px; }
+.checkout-form { display: flex; flex-direction: column; gap: 18px; }
+.checkout-section { background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 16px; padding: 22px; } .checkout-section h2 { font-size: 30px; margin: 0 0 14px; } .checkout-section p { color: var(--muted); line-height: 1.55; margin: 0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .form-wide { grid-column: 1 / -1; }
+.checkout-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; }
+.checkout-form input { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px; outline: 0; } .checkout-form input:focus { border-color: var(--accent); }
+.checkout-line small { color: var(--muted); } .filter-error { color: var(--hot); margin: 0; } .catalog-error { background: rgba(255,59,31,.12); border: 1px solid var(--hot); border-radius: 10px; padding: 12px 16px; }
+.order-success { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 90px 20px; } .success-check { width: 76px; height: 76px; display: grid; place-items: center; background: var(--accent); color: #000; border-radius: 50%; font-size: 40px; box-shadow: 0 0 50px rgba(200,255,0,.5); }
+.order-number strong { color: var(--accent); }
+
+.site-footer { margin-top: auto; padding: 28px 0 36px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 980px) {
+  .site-header { gap: 20px; } .main-nav { display: none; }
+  .catalog-layout, .shopping-layout, .checkout-layout, .product-detail { grid-template-columns: 1fr; }
+  .catalog-filters, .order-summary { position: static; }
+  .perks { grid-template-columns: 1fr 1fr; }
+  .hero-tubs { width: 52%; opacity: .55; } .home-hero { padding-bottom: 130px; }
+  .info-block { grid-column: auto; }
+}
+@media (max-width: 620px) {
+  .page-shell { width: calc(100% - 28px); }
+  .perks { grid-template-columns: 1fr; } .hero-tubs { display: none; }
+  .bag-item { grid-template-columns: 72px 1fr; } .bag-item-image { height: 72px; } .bag-line-total { text-align: left; }
+  .site-header { gap: 10px; } .header-actions { gap: 8px; font-size: 13px; letter-spacing: .04em; } .language-select select { padding: 4px; }
+  .form-grid { grid-template-columns: 1fr; } .brand { font-size: 24px; } .brand-mark { width: 32px; height: 32px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- формы: ошибки ---- */
+.checkout-form input[aria-invalid="true"], .review-form input[aria-invalid="true"], .review-form textarea[aria-invalid="true"] { border-color: var(--hot); }
+.field-error { color: var(--hot); font-size: 13px; }
+.demo-note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+.order-lines { list-style: none; padding: 0; margin: 18px auto; max-width: 480px; display: flex; flex-direction: column; gap: 8px; }
+.order-lines li { display: flex; justify-content: space-between; gap: 16px; }
+.order-total { color: var(--muted); }
+.order-success .demo-note { max-width: 520px; margin: 12px auto 22px; }
+
+/* ---- отзывы ---- */
+.reviews { margin: 56px 0 40px; }
+.review-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
+.review { background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.review header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.review-author { font: 700 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+a.review-author { color: var(--accent); text-decoration: underline; }
+.review time { color: var(--muted); font-size: 13px; margin-left: auto; }
+.stars { color: var(--accent); letter-spacing: 2px; } .stars i { color: var(--line); font-style: normal; }
+.rich-text { line-height: 1.55; overflow-wrap: anywhere; } .rich-text p { margin: 0 0 8px; } .rich-text ul, .rich-text ol { margin: 0 0 8px; padding-left: 22px; }
+.rich-text a { color: var(--accent); text-decoration: underline; }
+.review-note { color: var(--muted); font-size: 13px; }
+.review-form { background: rgba(16,18,22,.88); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.review-form h3 { font: 400 30px 'Bebas Neue', Impact, sans-serif; margin: 0; letter-spacing: .02em; }
+.review-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; }
+.review-form input, .review-form textarea, .review-form select, .try-field textarea { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; outline: 0; font: inherit; resize: vertical; width: 100%; }
+.review-form input:focus, .review-form textarea:focus, .try-field textarea:focus { border-color: var(--accent); }
+.review-form .button { align-self: flex-start; }
+.review-preview { border: 1px dashed var(--line); border-radius: 10px; padding: 12px; } .review-preview small, .try-result small { color: var(--muted); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---- страница «Безопасность» ---- */
+.security-page { padding-bottom: 48px; } .security-block { margin-top: 36px; }
+.allowed-tags code, .xss-table code, .try-result code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; margin-right: 6px; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; display: inline-block; }
+.security-score { font-size: 18px; } .security-score strong { color: var(--accent); }
+.table-scroll { overflow-x: auto; }
+.xss-table { width: 100%; border-collapse: collapse; background: rgba(16,18,22,.88); }
+.xss-table th, .xss-table td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; font-size: 14px; }
+.xss-table th { color: var(--muted); font: 600 13px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.xss-table .is-good { color: var(--accent); } .xss-table .is-bad { color: var(--hot); }
+.try-result { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.limits ul { color: var(--muted); line-height: 1.6; padding-left: 20px; }
+.site-footer a { color: var(--accent); text-decoration: underline; }
